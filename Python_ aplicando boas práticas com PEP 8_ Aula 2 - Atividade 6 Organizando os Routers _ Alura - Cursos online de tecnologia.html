@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<!-- saved from url=(0083)https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174382 -->
+<html lang="pt-BR" data-product="alura"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style class="vjs-styles-defaults">
+      .video-js {
+        width: 300px;
+        height: 150px;
+      }
+
+      .vjs-fluid:not(.vjs-audio-only-mode) {
+        padding-top: 56.25%
+      }
+    </style><style class="vjs-styles-dimensions">
+      .video-player-dimensions {
+        width: 1280px;
+        height: 720px;
+      }
+
+      .video-player-dimensions.vjs-fluid:not(.vjs-audio-only-mode) {
+        padding-top: 56.25%;
+      }
+    </style>
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+
+	
+		
+
+
+
+
+
+
+    
+        
+            <!-- Google Tag Manager -->
+            <script async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/clarity.js.baixados"></script><script type="text/javascript" async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/j5yix797ro"></script><script async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/OiIKV8DdRsC6DWlZuu25.js.baixados"></script><script type="text/javascript" async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/23465.js.baixados"></script><script type="text/javascript" async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/js"></script><script async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/aqukryqvi.js.baixados"></script><script>
+                ;(function(w, d, s, l, i) {
+                    w[l] = w[l] || [];
+                    w[l].push({
+                        'gtm.start': new Date().getTime(),
+                        event: 'gtm.js'
+                    });
+                    var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s);
+                    j.async = true;
+                    j.src = "https://stape.alura.com.br/aqukryqvi.js?" + i;
+                    f.parentNode.insertBefore(j, f);
+                })(window, document, 'script', 'dataLayerAlura', '9e=ABJMPiYmWD89OiYuPjlTB1REX0hUB0gVCAIQNRMSEAMoGgQLE00RH1QXHQwAClsSBhtfGwA%3D');
+            </script>
+            <!-- End Google Tag Manager -->
+        
+        
+    
+
+
+    <script>
+        let dataLayerAlura = window.dataLayerAlura || [];
+        dataLayerAlura.push({
+            'event': 'virtual_page_view',
+            'page_category': 'Aula',
+            
+            
+            
+                
+                    
+                    
+                        
+                        'user_id': '311757',
+                        'plan': 'Plus',
+                        'type': 'B2C',
+                        'company_id':'',
+                        'first_purchase_date': '2020-06-17',
+                        'last_purchase_date': '2025-09-11',
+                        'expiration_date': '2026-09-11',
+                        'email': '444bf1c5e3c9bc1f13c691558acebd9f717d4f9dececba78550c9cfca2725e00'
+                    
+                
+            
+        });
+    </script>
+
+
+
+
+
+
+
+	
+
+	
+
+
+
+
+
+
+
+	<title>Python: aplicando boas práticas com PEP 8: Aula 2 - Atividade 6 Organizando os Routers | Alura - Cursos online de tecnologia</title>
+
+	<link rel="shortcut icon" href="https://cursos.alura.com.br/assets/images/alura/favicon.ico">
+
+	<link href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.gstatic.com/">
+
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/video-js.7b9aee00.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/silvermine-videojs-quality-selector.min.de928d55.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/prettify.9c184279.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/github.754087c4.css">
+
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/base.f643e441.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/formattedText.e58775de.css">
+
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/container.ca700c42.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/classPage.35ed9dca.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/menuSettings.f67f102b.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/taskProgress.80674897.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/taskMessageInfo.7a825cac.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/alternativeList.49df89b9.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/taskFeedback.6e3e10b9.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/markdown.3ec31c65.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/finishSection.05b28ac1.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/phrase.b8a0763c.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/hqexplanation.3ed41021.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/documentViewer.5852d504.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/openquestion.2889f14f.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/textcontent.7298b79f.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/video.9cce2314.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/singlechoice.b545e19f.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/music.8fe6cab6.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/multiplechoice.70f60e4c.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/videodialog.36286910.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/fillintheblank.59273039.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/speakingpractice.13b2c5c5.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/pronunciationpractice.d512f574.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/repetition.492af846.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/genericVideo.4767d8de.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/projectSubmit.ce2f9d80.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/sortBlocks.745c0109.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/maze.7b784acd.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/extraContentTask.b2d126e6.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/taskContent.1ef47209.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/taskButtons.ed4fd65b.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/dragAndDrop.31396582.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/startlabProject.f9aa76cf.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/alert.62c25321.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/markdownEditor.8938d7a8.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/audioPlayer.0a362c88.css">
+	
+    
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/processingVideoTasksAlert.dbc34250.css">
+    <link rel="stylesheet" type="text/css" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/clipper.647d33f8.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/back-to-top.9a8b5967.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/videoShortcutsModal.e1c7fc31.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/modal.5da2b30a.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/modalCoursePreviewMode.fe9f769f.css">
+    
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/checkpointModal.81d064e3.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/modalScratchSelectTeam.ec20bf5a.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/successMessage.cb6c074e.css">
+
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/dark-mode.c7768919.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/taskFeedbackAnswer.72669c00.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/theater-mode.5995e9f2.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/autoplay-videojs.eefac430.css">
+    <link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/linkSubmit.8b21d60b.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/search.f4fa7d71.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/engagementSearch.f7092722.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/engagementMenu.78b89426.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/bannerTitleEngagement.f59777ee.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/headerNews.cc911c64.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/header.eb5789a4.css">
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/pointsGraphic.c516058d.css">
+
+	
+	<style type="text/css">
+		.task:before, .video-js .vjs-play-progress {
+			background-color: #2A7AE4;
+		}
+
+
+	</style>
+
+	
+
+	<!-- Remove cookie banner from hubspot -->
+	<style>
+		div#hs-eu-cookie-confirmation {
+			display: none;
+		}
+	</style>
+
+	<script async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/hotjar-1638253.js.baixados"></script><script async="" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/modules.ce37dfc81afa6fcb9f03.js.baixados" charset="utf-8"></script></head>
+
+
+
+
+
+<body class="darkmode theatermode">
+
+
+	
+		
+			
+
+
+
+
+
+
+
+
+
+
+
+
+    <header class="menu">
+        
+
+        
+
+
+
+<section id="headerBusca" class="headerBusca">
+    <div class="container">
+        
+            
+            <a href="https://cursos.alura.com.br/search" aria-label="busca" class="headerBusca-icon headerBusca-icon-mobile --mobile-only" role="button" aria-expanded="false" aria-controls="headerBusca-form">
+                <svg class="headerBusca-icon-svg"><use xlink:href="/assets/images/header/icon-busca.svg#busca"></use></svg>
+            </a>
+            
+            <form action="https://cursos.alura.com.br/search" id="headerBusca-form" class="headerBusca-form headerBusca-form--retratil">
+                <div class="search-input-wrapper search-move-on-desktop" tabindex="0" autofocus="">
+                    <div class="search-input-with-icon">
+                        
+                        <input type="search" class="skipKeyPress headerBusca-form-input" id="headerBusca-campoBusca" name="query" placeholder="O que você quer aprender?" aria-label="Barra de pesquisa para buscar o termo desejado ">
+                        <div class="search-buttons">
+                            <div class="search-button__border">
+                                
+                                <button class="headerBusca-submit search-and-send-data" aria-label="Realizar a pesquisa do termo digitado " type="submit">
+                                    Pesquisar
+                                </button>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </form>
+        
+    </div>
+</section>
+        <div class="menu__topbar --space-container --mobile-only">
+            <button class="menu__toggle-btn"></button>
+        </div>
+
+        <div class="menu__drawer">
+            <div class="menu__logo --desktop-only ">
+                <a href="https://cursos.alura.com.br/dashboard">
+                    <img class="header-logo header-logo-alura logo-alura" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/logo-alura.svg" alt="alura">
+                </a>
+                
+
+
+
+
+
+
+
+            </div>
+
+            <div class="menu__profile --space-container">
+                <div class="menu__news">
+                    <div class="profile__avatar-name profile__alert ">
+                        <img class="profile__avatar" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/1a6701cfe8ad53266e31656e456cc50b.png" alt="Foto de Alex De Lima Campelo">
+                        <a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174382#" class="profile__edit-avatar"></a>
+                        <p class="profile__info-name --mobile-only">Alex</p>
+                        <div class="navigation__item --desktop-only">
+                            <button class="navigation__item-name user-name" aria-controls="profile-menu-desktop" aria-expanded="false">Alex</button>
+                            <ul id="profile-menu-desktop" class="navigation__sublist">
+                                
+
+
+
+
+
+                                    <li class="navigation__subitem subitem">
+                                        
+                                            <div class="profile__information">
+                                                <div class="profile__information-avatar">
+                                                    <img class="profile__avatar" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/1a6701cfe8ad53266e31656e456cc50b.png" alt="Foto de Alex De Lima Campelo">
+                                                </div>
+                                                <div class="profile__information-score">
+                                                    <span class="menu__score">
+                                                        <h4 class="profile__my-score">Minha pontuação</h4>
+                                                        
+
+
+
+
+
+
+<a href="https://cursos.alura.com.br/points" class="points-link header-profile-pontos" data-username="jotinhajmj" aria-label="seu total de pontos é 405.3k">
+
+    <div class="levelMenu-header-user-points-xp" aria-hidden="true">
+        <span class="levelMenu-header-user-points-xp-points bootcamp-text-color" data-username="jotinhajmj">405.3k</span><span class="levelMenu-header-user-points-xp-name">xp</span>
+    </div>
+
+    
+
+
+
+
+
+
+<div class="pointsGrid pointsGrid--small" aria-label="total de pontos por dia">
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>1100 pontos</strong>
+					
+					
+				
+				em 11/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--high-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>3400 pontos</strong>
+					
+					
+				
+				em 12/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--high-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>8800 pontos</strong>
+					
+					
+				
+				em 13/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 14/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 15/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 16/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>400 pontos</strong>
+					
+					
+				
+				em 17/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>100 pontos</strong>
+					
+					
+				
+				em 18/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>300 pontos</strong>
+					
+					
+				
+				em 19/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 20/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 21/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 22/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 23/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 24/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 25/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 26/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 27/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 28/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 29/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>100 pontos</strong>
+					
+					
+				
+				em 30/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 01/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 02/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 03/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 04/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 05/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 06/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 07/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 08/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>100 pontos</strong>
+					
+					
+				
+				em 09/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 10/12/2025
+			</span>
+		</div>
+	
+</div>
+
+</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        
+                                    </li>
+                                
+
+
+
+
+    
+    
+
+    
+    
+
+
+
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/user/jotinhajmj" class="subitem__link">
+        <div class="subitem__icon --mine"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Perfil &amp; Certificados</h4>
+            <p class="subitem__description">Gerencie seu perfil e acompanhe sua evolução</p>
+        </div>
+    </a>
+</li>
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/my_profile" class="subitem__link">
+        <div class="subitem__icon --edit"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Editar meu perfil</h4>
+        </div>
+    </a>
+</li>
+
+
+
+
+
+
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/user/payments" class="subitem__link">
+        <div class="subitem__icon --purchases"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Minha matrícula</h4>
+            <p class="subitem__description">Nota fiscal e detalhes do seu plano</p>
+        </div>
+    </a>
+</li>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    
+
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/signout" class="subitem__link">
+        <div class="subitem__icon --logout"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Sair</h4>
+        </div>
+    </a>
+</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                    
+
+
+
+
+
+
+
+<button aria-label="novidades" class="header-news-button notification-not-seen" aria-controls="headerNews" aria-expanded="false"></button>
+<div id="headerNews" class="header-news header-nav bootcamp-header-dark-theme" aria-hidden="true" tabindex="-1" data-exists-notification="true">
+    
+
+    
+
+        
+
+            <span class="header-news-text bootcamp-text-color">Novidades</span>
+            <ul class="header-news-list">
+
+                
+
+                    <li class="news__item header-news-item--highlighted">
+
+                        <a class="header-news-item-link news__link" href="https://cursos.alura.com.br/course/ddd-fundamentos-design-orientado-dominio?utm_source=gnarus&amp;utm_medium=timeline" target="" tabindex="-1">
+                            <img class="news__icon" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/ddd-fundamentos-design-orientado-dominio.svg" alt="Ícone de DDD: fundamentos do design orientado a domínio">
+                            <div class="news__information">
+                                <span class="news__kind news__kind-course">Curso</span>
+                                <h4 class="news__name bootcamp-text-color-gray">DDD: fundamentos do design orientado a domínio</h4>
+                                <span class="news__publishedDate bootcamp-text-color-gray">4 horas atrás</span>
+                            </div>
+                        </a>
+                    </li>
+
+                
+
+                    <li class="news__item header-news-item--highlighted">
+
+                        <a class="header-news-item-link news__link" href="https://cursos.alura.com.br/course/nodejs-mensageria-arquitetura-orientada-eventos?utm_source=gnarus&amp;utm_medium=timeline" target="" tabindex="-1">
+                            <img class="news__icon" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/nodejs-mensageria-arquitetura-orientada-eventos.svg" alt="Ícone de Node.js: mensageria e arquitetura orientada a eventos">
+                            <div class="news__information">
+                                <span class="news__kind news__kind-course">Curso</span>
+                                <h4 class="news__name bootcamp-text-color-gray">Node.js: mensageria e arquitetura orientada a eventos</h4>
+                                <span class="news__publishedDate bootcamp-text-color-gray">4 horas atrás</span>
+                            </div>
+                        </a>
+                    </li>
+
+                
+
+                    <li class="news__item header-news-item--highlighted">
+
+                        <a class="header-news-item-link news__link" href="https://cursos.alura.com.br/extra/hipsterstech/github-spec-kit-uma-nova-forma-de-desenvolver-software-hipsters-ponto-tech-493-a9886?utm_source=gnarus&amp;utm_medium=timeline" target="" tabindex="-1">
+                            <img class="news__icon" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/step-hipsters.svg" alt="Ícone de GitHub Spec Kit: Uma nova forma de desenvolver software – Hipsters Ponto Tech #493">
+                            <div class="news__information">
+                                <span class="news__kind news__kind-course">Podcast</span>
+                                <h4 class="news__name bootcamp-text-color-gray">GitHub Spec Kit: Uma nova forma de desenvolver software&nbsp;– Hipsters Ponto Tech #493</h4>
+                                <span class="news__publishedDate bootcamp-text-color-gray">2 dias atrás</span>
+                            </div>
+                        </a>
+                    </li>
+
+                
+
+                    <li class="news__item header-news-item--highlighted">
+
+                        <a class="header-news-item-link news__link" href="https://cursos.alura.com.br/course/n8n-devs-construindo-workflows-inteligentes?utm_source=gnarus&amp;utm_medium=timeline" target="" tabindex="-1">
+                            <img class="news__icon" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/n8n-devs-construindo-workflows-inteligentes.svg" alt="Ícone de n8n para devs: Construindo workflows inteligentes">
+                            <div class="news__information">
+                                <span class="news__kind news__kind-course">Curso</span>
+                                <h4 class="news__name bootcamp-text-color-gray">n8n para devs: Construindo workflows inteligentes</h4>
+                                <span class="news__publishedDate bootcamp-text-color-gray">2 dias atrás</span>
+                            </div>
+                        </a>
+                    </li>
+
+                
+
+                    <li class="news__item header-news-item--highlighted">
+
+                        <a class="header-news-item-link news__link" href="https://cursos.alura.com.br/course/people-analytics-para-rh-analises-diagnosticas-e-descritivas?utm_source=gnarus&amp;utm_medium=timeline" target="" tabindex="-1">
+                            <img class="news__icon" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/people-analytics-para-rh-analises-diagnosticas-e-descritivas.svg" alt="Ícone de People Analytics: da coleta de dados à IA aplicada em RH">
+                            <div class="news__information">
+                                <span class="news__kind news__kind-course">Curso</span>
+                                <h4 class="news__name bootcamp-text-color-gray">People Analytics: da coleta de dados à IA aplicada em RH</h4>
+                                <span class="news__publishedDate bootcamp-text-color-gray">2 dias atrás</span>
+                            </div>
+                        </a>
+                    </li>
+
+                
+            </ul>
+            <a class="header-news-text news__more" href="https://cursos.alura.com.br/explore" tabindex="-1">Ver todas</a>
+        
+
+        
+
+    
+
+</div>
+                
+                
+                    <span class="menu__score --mobile-only">
+                    <h4 class="profile__my-score">Minha pontuação</h4>
+                    
+
+
+
+
+
+
+<a href="https://cursos.alura.com.br/points" class="points-link header-profile-pontos" data-username="jotinhajmj" aria-label="seu total de pontos é 405.3k">
+
+    <div class="levelMenu-header-user-points-xp" aria-hidden="true">
+        <span class="levelMenu-header-user-points-xp-points bootcamp-text-color" data-username="jotinhajmj">405.3k</span><span class="levelMenu-header-user-points-xp-name">xp</span>
+    </div>
+
+    
+
+
+
+
+
+
+<div class="pointsGrid pointsGrid--small" aria-label="total de pontos por dia">
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>1100 pontos</strong>
+					
+					
+				
+				em 11/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--high-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>3400 pontos</strong>
+					
+					
+				
+				em 12/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--high-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>8800 pontos</strong>
+					
+					
+				
+				em 13/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 14/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 15/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 16/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>400 pontos</strong>
+					
+					
+				
+				em 17/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>100 pontos</strong>
+					
+					
+				
+				em 18/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>300 pontos</strong>
+					
+					
+				
+				em 19/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 20/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 21/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 22/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 23/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 24/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 25/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 26/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 27/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 28/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 29/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>100 pontos</strong>
+					
+					
+				
+				em 30/11/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 01/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 02/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 03/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 04/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 05/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 06/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 07/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 08/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--low-score">
+			<span class="pointsGrid-cell-details">
+				
+					
+						ganhou <strong>100 pontos</strong>
+					
+					
+				
+				em 09/12/2025
+			</span>
+		</div>
+	
+		<div class="pointsGrid-cell pointsGrid-cell--no-score" aria-hidden="true">
+			<span class="pointsGrid-cell-details">
+				
+					
+					
+						não ganhou pontos
+					
+				
+				em 10/12/2025
+			</span>
+		</div>
+	
+</div>
+
+</a>
+                
+            </span>
+            </div>
+
+            <div class="menu__navigation">
+                <nav class="navigation">
+                    <ul class="navigation__list">
+
+                        
+                            <li class="navigation__item --desktop-only">
+                                <a href="https://cursos.alura.com.br/dashboard" class="navigation__item-dashboard">Dashboard</a>
+                            </li>
+                        
+                        <li class="navigation__item --mobile-only">
+                            <a href="https://cursos.alura.com.br/dashboard" class="navigation__item-dashboard">Home</a>
+                        </li>
+
+                        
+                            <li class="navigation__item --mobile-only">
+                                <a href="https://cursos.alura.com.br/dashboard/career" class="navigation__item-dashboard">Carreira</a>
+                            </li>
+                        
+
+                        <li class="navigation__item">
+                            
+                                <a href="https://cursos.alura.com.br/catalog" class="navigation__item-name explore ">Explorar Catálogo</a>
+                            
+                        </li>
+
+                        <li class="navigation__item --mobile-only">
+                            <a href="https://cursos.alura.com.br/history" class="navigation__item-dashboard">Meus Cursos e Certificados</a>
+                        </li>
+
+                        
+                            <li class="navigation__item --mobile-only">
+                                <a href="https://cursos.alura.com.br/learning-guide/engagement" class="navigation__item-dashboard">Formações e Planos de Estudos</a>
+                            </li>
+                        
+                        
+                        
+
+                        
+
+                        <li class="navigation__item --mobile-only">
+                            <button class="navigation__item-name" aria-controls="community-menu" aria-expanded="false">
+                                Comunidade</button>
+                            <ul id="community-menu" class="navigation__sublist">
+                                
+
+
+
+
+
+
+
+
+
+
+
+    <li class="navigation__subitem subitem --mobile-only">
+        <a href="https://discord.com/oauth2/authorize?client_id=1278070632013238334&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fcursos.alura.com.br%2Fdiscord%2Fcallback&amp;scope=email+identify+guilds.join" target="_blank" class="subitem__link">
+            <div class="subitem__icon --discord"></div>
+            <div class="subitem__information">
+                <h4 class="subitem__name">Discord</h4>
+                <p class="subitem__description">Estude com outras pessoas na nossa comunidade no Discord</p>
+            </div>
+        </a>
+    </li>
+
+    <li class="navigation__subitem community_subitem --desktop-only">
+        
+
+
+
+
+
+<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/tooltip.f24b6004.css">
+
+
+    
+
+
+    
+
+
+<span class="tooltip">
+    <span class="tooltip-text">
+        Estude com outras pessoas na nossa comunidade no Discord
+        
+    </span>
+
+    
+
+    
+            <a href="https://discord.com/oauth2/authorize?client_id=1278070632013238334&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fcursos.alura.com.br%2Fdiscord%2Fcallback&amp;scope=email+identify+guilds.join" target="_blank" class="community_subitem__link">
+                <div class="community_subitem__information">
+                    <div class="community_subitem__icon --discord"></div>
+                    <h4 class="list__item-text">Discord</h4>
+                </div>
+            </a>
+        
+</span>
+    </li>
+
+
+
+
+
+    <li class="navigation__subitem subitem --mobile-only">
+        <a href="https://cursos.alura.com.br/forum" class="subitem__link">
+        <div class="subitem__icon --forum"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Fórum</h4>
+            <p class="subitem__description">Interaja, converse e tire dúvidas no nosso fórum</p>
+        </div>
+        </a>
+    </li>
+
+    <li class="navigation__subitem community_subitem --desktop-only">
+        <a href="https://cursos.alura.com.br/forum" class="community_subitem__link">
+            <div class="community_subitem__information">
+                <div class="community_subitem__icon --forum"></div>
+                <h4 class="list__item-text">Fórum</h4>
+            </div>
+        </a>
+    </li>
+
+    <li class="navigation__subitem subitem --mobile-only">
+        <a href="https://cursos.alura.com.br/forum/participacao" class="subitem__link">
+            <div class="subitem__icon --forum-mine"></div>
+            <div class="subitem__information">
+                <h4 class="subitem__name">Minhas interações</h4>
+                <p class="subitem__description">Tópicos que participou no Fórum</p>
+            </div>
+        </a>
+    </li>
+
+    <li class="navigation__subitem community_subitem --desktop-only">
+        
+
+
+
+
+
+<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/tooltip.f24b6004.css">
+
+
+    
+
+
+    
+
+
+<span class="tooltip">
+    <span class="tooltip-text">
+        Tópicos que participou no Fórum
+        
+    </span>
+
+    
+
+    
+            <a href="https://cursos.alura.com.br/forum/participacao" class="community_subitem__link">
+                <div class="community_subitem__information">
+                    <div class="community_subitem__icon --forum-mine"></div>
+                    <h4 class="list__item-text">Minhas interações</h4>
+                </div>
+            </a>
+        
+</span>
+    </li>
+
+
+
+
+
+
+
+
+                            </ul>
+                        </li>
+
+                        <li class="navigation__item --mobile-only">
+                            <button class="navigation__item-name" aria-controls="profile-menu" aria-expanded="false">
+                                Configurações</button>
+                            <ul id="profile-menu" class="navigation__sublist">
+                                
+
+
+
+
+
+
+
+
+
+    
+    
+
+    
+    
+
+
+
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/user/jotinhajmj" class="subitem__link">
+        <div class="subitem__icon --mine"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Perfil &amp; Certificados</h4>
+            <p class="subitem__description">Gerencie seu perfil e acompanhe sua evolução</p>
+        </div>
+    </a>
+</li>
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/my_profile" class="subitem__link">
+        <div class="subitem__icon --edit"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Editar meu perfil</h4>
+        </div>
+    </a>
+</li>
+
+
+
+
+
+
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/user/payments" class="subitem__link">
+        <div class="subitem__icon --purchases"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Minha matrícula</h4>
+            <p class="subitem__description">Nota fiscal e detalhes do seu plano</p>
+        </div>
+    </a>
+</li>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    
+
+
+<li class="navigation__subitem subitem">
+    <a href="https://cursos.alura.com.br/signout" class="subitem__link">
+        <div class="subitem__icon --logout"></div>
+        <div class="subitem__information">
+            <h4 class="subitem__name">Sair</h4>
+        </div>
+    </a>
+</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <iframe height="0" width="0" style="display: none; visibility: hidden;" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/saved_resource.html"></iframe><script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/menu.011fb43f.js.baixados"></script>
+
+		
+		
+	
+	<link rel="stylesheet" href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/classPageMenu.dd9b21cd.css">
+
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/avatarOnError.f8bd8956.js.baixados"></script>
+
+
+	
+
+
+
+    
+        <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe src="https://stape.alura.com.br/ns.html?id=GTM-NTLWWLR"
+                    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    
+    
+
+
+
+
+<section class="task class-page-for-VIDEO " data-allow-answer="" data-task-section-exam="false" data-task-type="video" data-task-id="174382" data-author-id="311757" data-course-code="python-aplicando-boas-praticas-pep-8" data-section-name="Trabalhando Nomenclaturas, Tipagem e Arquivos" data-section-id="21685" data-section-number="2" data-domain="cursos.alura.com.br" data-hasfeedbackanswer="false" data-url-prefix="/" data-already-seen-task="false" data-course-name="Python: aplicando boas práticas com PEP 8" data-category-name="Programação" data-subcategory-name="Python web" data-workload="8" data-teachers="Laís Urano" data-is-preview="">
+
+    <section class="task-body">
+        
+
+        
+
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+<header class="task-body-header">
+    
+
+
+
+
+
+
+
+
+
+    
+    
+        
+    
+
+
+
+
+
+
+
+
+
+    
+        
+        <button title="Fechar menu" aria-label="Fechar menu" type="button" class="theatermode openMenu-button task-menu-button " id="menu-button-header">
+        </button>
+    
+    <div class="container">
+        <h1 class="task-body-header-title">
+            
+            
+            <svg class="task-body-header-title-svg" aria-label="Atividade de Vídeo">
+                <use xlink:href="/assets/images/classPage/icon-menu-icons.svg#VIDEO"></use>
+            </svg>
+            <small>06</small>
+            <span class="task-body-header-title-text"> Organizando os Routers</span>
+        </h1>
+        
+            <div class="task-body-header-actions">
+                <a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174382/next" class="task-actions-button task-actions-button-next task-submit bootcamp-primary-button-theme" style="background-color: #2A7AE4">
+                    
+                        
+                        
+                            Próxima Atividade
+                        
+                    
+                </a>
+            </div>
+        
+
+
+        
+            
+
+
+
+
+
+
+
+
+
+
+<div class="theater-video settings">
+	<button type="button" class="settings-button" aria-label="Configurações">
+		<svg class="settings-button-icon">
+			<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#MENU_SETTINGS"></use>
+		</svg>
+	</button>
+	<div class="settings-box">
+		<ul class="settings-box-list">
+			
+				<li class="settings-box-item">
+					<button data-light-mode="Modo claro" data-dark-mode="Modo noturno" class="light-mode-action --menu-setting darkModeButton settings-box-item-darkmode">
+							Modo claro
+					</button>
+				</li>
+			
+			
+				
+				
+				
+					
+						<li class="settings-box-item settings-box-item-player">
+							<a class="video-problems" href="https://cursos.alura.com.br/video/diagnostic?taskId=174382" target="_blank">
+								Problemas com o vídeo?
+								<span hidden="">indisponível</span>
+							</a>
+						</li>
+						<li class="settings-box-item settings-box-item-shortcuts">
+							<button class="shortcuts-action">
+								Atalhos de teclado
+							</button>
+						</li>
+					
+					
+						
+							
+							
+								<li class="settings-box-item settings-box-item-suggestion"><a href="https://cursos.alura.com.br/suggestions/new/python-aplicando-boas-praticas-pep-8/174382/question">Sugerir alteração</a></li>
+							
+						
+					
+				
+				
+			
+			
+		</ul>
+		<span class="settings-box-title"></span>
+	</div>
+</div>
+
+        
+    </div>
+</header>
+
+        
+
+        <div class="task-body__wrapper">
+            <main class="task-body-main container" data-should-warn="false">
+                
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+		
+
+
+
+
+
+
+
+
+
+    
+    
+        <section class="video" id="task-content">
+            <div class="container theater-mode">
+                
+
+
+
+
+
+
+
+
+
+
+<div class="video settings">
+	<button type="button" class="settings-button" aria-label="Configurações">
+		<svg class="settings-button-icon">
+			<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#MENU_SETTINGS"></use>
+		</svg>
+	</button>
+	<div class="settings-box">
+		<ul class="settings-box-list">
+			
+				<li class="settings-box-item">
+					<button data-light-mode="Modo claro" data-dark-mode="Modo noturno" class="light-mode-action --menu-setting darkModeButton settings-box-item-darkmode">
+							Modo claro
+					</button>
+				</li>
+			
+			
+				
+				
+				
+					
+						<li class="settings-box-item settings-box-item-player">
+							<a class="video-problems" href="https://cursos.alura.com.br/video/diagnostic?taskId=174382" target="_blank">
+								Problemas com o vídeo?
+								<span hidden="">indisponível</span>
+							</a>
+						</li>
+						<li class="settings-box-item settings-box-item-shortcuts">
+							<button class="shortcuts-action">
+								Atalhos de teclado
+							</button>
+						</li>
+					
+					
+						
+							
+							
+								<li class="settings-box-item settings-box-item-suggestion"><a href="https://cursos.alura.com.br/suggestions/new/python-aplicando-boas-praticas-pep-8/174382/question">Sugerir alteração</a></li>
+							
+						
+					
+				
+				
+			
+			
+		</ul>
+		<span class="settings-box-title"></span>
+	</div>
+</div>
+
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="video" class="video-container">
+    <div id="video-container-data" data-max-playback-rate="" data-section-id="21685" data-course="python-aplicando-boas-praticas-pep-8" data-playback-rate="1.5" data-task-id="174382" data-quality="hd" data-course-id="4144" data-autoplay-type="TASKS" data-autoplay-enabled="true" data-autoplay-menu-option-none="Desativado" data-autoplay-menu-option-videos="Vídeos" data-autoplay-menu-option-tasks="Atividades" data-autoplay-continue-text="Continuar" data-autoplay-cancel-text="Cancelar" data-autoplay-next-task-modal-title="Próxima Atividade" data-autoplay-still-here-modal-text="Você está aí? Clique no vídeo para continuar a aula" data-next-task-countdown-title="Em 8 segundos" data-next-task-id="176010" data-next-task-title="Otimizando um projeto com boas práticas" data-next-task-duration="" data-gnarus-name="alura" data-error-message="&lt;p&gt;Não foi possível reproduzir o vídeo. Para ter um diagnóstico mais detalhado entre na &lt;a href=&quot;/video/diagnostic?taskId=174382&quot;&gt;página de diagnóstico de video&lt;/a&gt;&lt;/p&gt;" data-error-label="Não foi possível reproduzir o vídeo. Para ter um diagnóstico mais detalhado entre em /video/diagnostic?taskId=174382 diagnóstico de video">
+
+        
+    
+          <video-js id="video-player" class="video-js vjs-big-play-centered vjs-default-skin video-player-frame video-player vjs-fluid video-player-dimensions vjs-workinghover vjs-v8 vjs-controls-enabled vjs-has-started vjs-paused vjs-user-inactive" oncontextmenu="return false;" preload="auto" controlslist="nodownload" tabindex="-1" lang="pt-br" translate="no" role="region" aria-label="Video Player"><video tabindex="-1" controlslist="nodownload" preload="auto" oncontextmenu="return false;" class="vjs-tech" id="video-player_html5_api" autoplay="" src="https://video2.alura.com.br/alura/1032579657-hd.mp4?token=uRvLvtCqWyr9tEx_oLF2FcL_4rW_5b3qi4sXvZ3gVL4&amp;expires=1765392670"></video>
+           <div class="vjs-poster vjs-hidden" aria-disabled="false"></div><div class="vjs-title-bar vjs-hidden"><div class="vjs-title-bar-title" id="vjs-title-bar-title-91"></div><div class="vjs-title-bar-description" id="vjs-title-bar-description-92"></div></div><div class="vjs-text-track-display" translate="yes" aria-live="off" aria-atomic="true" style="inset-inline: 191px;"><div style="position: absolute; inset: 0px; margin: 1.5%;"></div></div><div class="vjs-loading-spinner" dir="ltr"><span class="vjs-control-text">Video Player is loading.</span></div><button class="vjs-big-play-button" type="button" title="Play Video" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Play Video</span></button><div class="vjs-control-bar" dir="ltr"><div class="vjs-progress-control vjs-control"><div tabindex="0" class="vjs-progress-holder vjs-slider vjs-slider-horizontal" role="slider" aria-valuenow="53.51" aria-valuemin="0" aria-valuemax="100" aria-label="Progress Bar" aria-valuetext="05:22 of 10:03"><div class="vjs-load-progress" style="width: 64.95%;"><span class="vjs-control-text"><span>Loaded</span>: <span class="vjs-control-text-loaded-percentage">64.95%</span></span><div data-start="0" data-end="391.723" style="left: 0%; width: 100%;"></div></div><div class="vjs-mouse-display" style="left: 64px;"><div class="vjs-time-tooltip" aria-hidden="true" style="right: -21px;">00:25</div></div><div class="vjs-play-progress vjs-slider-bar" aria-hidden="true" style="width: 53.51%;"><div class="vjs-time-tooltip" aria-hidden="true" style="right: -15px;">05:22</div></div></div></div><button class="vjs-play-control vjs-control vjs-button vjs-paused" type="button" title="Play" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Play</span></button><div class="vjs-volume-panel vjs-control vjs-volume-panel-horizontal"><button class="vjs-mute-control vjs-control vjs-button vjs-vol-3" type="button" title="Mute" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Mute</span></button><div class="vjs-volume-control vjs-control vjs-volume-horizontal"><div tabindex="0" class="vjs-volume-bar vjs-slider-bar vjs-slider vjs-slider-horizontal" role="slider" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Volume Level" aria-live="polite" aria-valuetext="100%"><div class="vjs-mouse-display" style="left: 41px;"><div class="vjs-volume-tooltip" aria-hidden="true" style="right: -20.5px;">100%</div></div><div class="vjs-volume-level"><span class="vjs-control-text"></span></div></div></div></div><div class="vjs-current-time vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Current Time&nbsp;</span><span class="vjs-current-time-display" role="presentation">5:22</span></div><div class="vjs-time-control vjs-time-divider" aria-hidden="true"><div><span>/</span></div></div><div class="vjs-duration vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Duration&nbsp;</span><span class="vjs-duration-display" role="presentation">10:03</span></div><div class="vjs-menu-button vjs-menu-button-popup vjs-control vjs-button"><button class="vjs-autoplay-menu vjs-button" type="button" aria-disabled="false" aria-haspopup="true" aria-expanded="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite"></span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">Desativado</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">Vídeos</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">Atividades</span><span class="vjs-control-text" aria-live="polite">, selected</span></li></ul></div></div><div class="vjs-playback-rate vjs-menu-button vjs-menu-button-popup vjs-control vjs-button"><div class="vjs-playback-rate-value" id="vjs-playback-rate-value-label-video-player_component_324">1.25x</div><button class="vjs-playback-rate vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Playback Rate" aria-haspopup="true" aria-expanded="false" aria-describedby="vjs-playback-rate-value-label-video-player_component_324"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Playback Rate</span></button><div class="vjs-menu vjs-hidden"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">3x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">2.5x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">2x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">1.75x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">1.5x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">1.25x</span><span class="vjs-control-text" aria-live="polite">, selected</span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">1x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">0.75x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">0.5x</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">0.25x</span><span class="vjs-control-text" aria-live="polite"></span></li></ul></div></div><div class="vjs-subtitles-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button"><button class="vjs-subtitles-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Subtitles" aria-haspopup="true" aria-expanded="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Subtitles</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">subtitles off</span><span class="vjs-control-text" aria-live="polite">, selected</span></li><li class="vjs-menu-item vjs-subtitles-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">Português (Brasil)</span><span class="vjs-control-text" aria-live="polite"></span></li></ul></div></div><div class="vjs-quality-selector vjs-menu-button vjs-menu-button-popup vjs-control vjs-button"><button class="vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" aria-haspopup="true" aria-expanded="false" title="Open quality selector menu"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Open quality selector menu</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">fullhd</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">hd</span><span class="vjs-control-text" aria-live="polite">, selected</span></li><li class="vjs-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">sd</span><span class="vjs-control-text" aria-live="polite"></span></li></ul></div></div><button class="vjs-picture-in-picture-control vjs-control vjs-button" type="button" title="Picture-in-Picture" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Picture-in-Picture</span></button><button class="vjs-control vjs-button theater-mode-player-icon close" type="button" aria-disabled="false" title="Close Theater Mode"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Close Theater Mode</span></button><button class="vjs-fullscreen-control vjs-control vjs-button" type="button" title="Fullscreen" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Fullscreen</span></button></div><div class="vjs-error-display vjs-modal-dialog vjs-hidden " tabindex="-1" aria-describedby="video-player_component_594_description" aria-hidden="true" aria-label="Modal Window" role="dialog" aria-live="polite"><p class="vjs-modal-dialog-description vjs-control-text" id="video-player_component_594_description">This is a modal window.</p><div class="vjs-modal-dialog-content" role="document"></div></div><div class="vjs-modal-dialog vjs-hidden  vjs-text-track-settings" tabindex="-1" aria-describedby="video-player_component_600_description" aria-hidden="true" aria-label="Caption Settings Dialog" role="dialog" aria-live="polite"><p class="vjs-modal-dialog-description vjs-control-text" id="video-player_component_600_description">Beginning of dialog window. Escape will cancel and close the window.</p><div class="vjs-modal-dialog-content" role="document"><div class="vjs-track-settings-colors"><fieldset class="vjs-fg vjs-track-setting"><legend id="captions-text-legend-video-player_component_600">Text</legend><span class="vjs-text-color"><label id="captions-foreground-color-video-player_component_600" class="vjs-label" for="vjs_select_627">Color</label><select id="vjs_select_627" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600"><option id="captions-foreground-color-video-player_component_600-White" value="#FFF" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-White">White</option><option id="captions-foreground-color-video-player_component_600-Black" value="#000" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Black">Black</option><option id="captions-foreground-color-video-player_component_600-Red" value="#F00" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Red">Red</option><option id="captions-foreground-color-video-player_component_600-Green" value="#0F0" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Green">Green</option><option id="captions-foreground-color-video-player_component_600-Blue" value="#00F" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Blue">Blue</option><option id="captions-foreground-color-video-player_component_600-Yellow" value="#FF0" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Yellow">Yellow</option><option id="captions-foreground-color-video-player_component_600-Magenta" value="#F0F" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Magenta">Magenta</option><option id="captions-foreground-color-video-player_component_600-Cyan" value="#0FF" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-color-video-player_component_600 captions-foreground-color-video-player_component_600-Cyan">Cyan</option></select></span><span class="vjs-text-opacity vjs-opacity"><label id="captions-foreground-opacity-video-player_component_600" class="vjs-label" for="vjs_select_632">Opacity</label><select id="vjs_select_632" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-opacity-video-player_component_600"><option id="captions-foreground-opacity-video-player_component_600-Opaque" value="1" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-opacity-video-player_component_600 captions-foreground-opacity-video-player_component_600-Opaque">Opaque</option><option id="captions-foreground-opacity-video-player_component_600-SemiTransparent" value="0.5" aria-labelledby="captions-text-legend-video-player_component_600 captions-foreground-opacity-video-player_component_600 captions-foreground-opacity-video-player_component_600-SemiTransparent">Semi-Transparent</option></select></span></fieldset><fieldset class="vjs-bg vjs-track-setting"><legend id="captions-background-video-player_component_600">Text Background</legend><span class="vjs-bg-color"><label id="captions-background-color-video-player_component_600" class="vjs-label" for="vjs_select_642">Color</label><select id="vjs_select_642" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600"><option id="captions-background-color-video-player_component_600-Black" value="#000" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Black">Black</option><option id="captions-background-color-video-player_component_600-White" value="#FFF" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-White">White</option><option id="captions-background-color-video-player_component_600-Red" value="#F00" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Red">Red</option><option id="captions-background-color-video-player_component_600-Green" value="#0F0" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Green">Green</option><option id="captions-background-color-video-player_component_600-Blue" value="#00F" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Blue">Blue</option><option id="captions-background-color-video-player_component_600-Yellow" value="#FF0" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Yellow">Yellow</option><option id="captions-background-color-video-player_component_600-Magenta" value="#F0F" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Magenta">Magenta</option><option id="captions-background-color-video-player_component_600-Cyan" value="#0FF" aria-labelledby="captions-background-video-player_component_600 captions-background-color-video-player_component_600 captions-background-color-video-player_component_600-Cyan">Cyan</option></select></span><span class="vjs-bg-opacity vjs-opacity"><label id="captions-background-opacity-video-player_component_600" class="vjs-label" for="vjs_select_647">Opacity</label><select id="vjs_select_647" aria-labelledby="captions-background-video-player_component_600 captions-background-opacity-video-player_component_600"><option id="captions-background-opacity-video-player_component_600-Opaque" value="1" aria-labelledby="captions-background-video-player_component_600 captions-background-opacity-video-player_component_600 captions-background-opacity-video-player_component_600-Opaque">Opaque</option><option id="captions-background-opacity-video-player_component_600-SemiTransparent" value="0.5" aria-labelledby="captions-background-video-player_component_600 captions-background-opacity-video-player_component_600 captions-background-opacity-video-player_component_600-SemiTransparent">Semi-Transparent</option><option id="captions-background-opacity-video-player_component_600-Transparent" value="0" aria-labelledby="captions-background-video-player_component_600 captions-background-opacity-video-player_component_600 captions-background-opacity-video-player_component_600-Transparent">Transparent</option></select></span></fieldset><fieldset class="vjs-window vjs-track-setting"><legend id="captions-window-video-player_component_600">Caption Area Background</legend><span class="vjs-window-color"><label id="captions-window-color-video-player_component_600" class="vjs-label" for="vjs_select_657">Color</label><select id="vjs_select_657" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600"><option id="captions-window-color-video-player_component_600-Black" value="#000" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Black">Black</option><option id="captions-window-color-video-player_component_600-White" value="#FFF" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-White">White</option><option id="captions-window-color-video-player_component_600-Red" value="#F00" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Red">Red</option><option id="captions-window-color-video-player_component_600-Green" value="#0F0" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Green">Green</option><option id="captions-window-color-video-player_component_600-Blue" value="#00F" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Blue">Blue</option><option id="captions-window-color-video-player_component_600-Yellow" value="#FF0" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Yellow">Yellow</option><option id="captions-window-color-video-player_component_600-Magenta" value="#F0F" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Magenta">Magenta</option><option id="captions-window-color-video-player_component_600-Cyan" value="#0FF" aria-labelledby="captions-window-video-player_component_600 captions-window-color-video-player_component_600 captions-window-color-video-player_component_600-Cyan">Cyan</option></select></span><span class="vjs-window-opacity vjs-opacity"><label id="captions-window-opacity-video-player_component_600" class="vjs-label" for="vjs_select_662">Opacity</label><select id="vjs_select_662" aria-labelledby="captions-window-video-player_component_600 captions-window-opacity-video-player_component_600"><option id="captions-window-opacity-video-player_component_600-Transparent" value="0" aria-labelledby="captions-window-video-player_component_600 captions-window-opacity-video-player_component_600 captions-window-opacity-video-player_component_600-Transparent">Transparent</option><option id="captions-window-opacity-video-player_component_600-SemiTransparent" value="0.5" aria-labelledby="captions-window-video-player_component_600 captions-window-opacity-video-player_component_600 captions-window-opacity-video-player_component_600-SemiTransparent">Semi-Transparent</option><option id="captions-window-opacity-video-player_component_600-Opaque" value="1" aria-labelledby="captions-window-video-player_component_600 captions-window-opacity-video-player_component_600 captions-window-opacity-video-player_component_600-Opaque">Opaque</option></select></span></fieldset></div><div class="vjs-track-settings-font"><fieldset class="vjs-font-percent vjs-track-setting"><legend id="captions-font-size-video-player_component_600">Font Size</legend><select id="vjs_select_677" aria-labelledby="captions-font-size-video-player_component_600"><option id="vjs-track-option-678-50" value="0.50" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-678-50">50%</option><option id="vjs-track-option-679-75" value="0.75" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-679-75">75%</option><option id="vjs-track-option-680-100" value="1.00" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-680-100">100%</option><option id="vjs-track-option-681-125" value="1.25" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-681-125">125%</option><option id="vjs-track-option-682-150" value="1.50" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-682-150">150%</option><option id="vjs-track-option-683-175" value="1.75" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-683-175">175%</option><option id="vjs-track-option-684-200" value="2.00" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-684-200">200%</option><option id="vjs-track-option-685-300" value="3.00" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-685-300">300%</option><option id="vjs-track-option-686-400" value="4.00" aria-labelledby="captions-font-size-video-player_component_600 vjs-track-option-686-400">400%</option></select></fieldset><fieldset class="vjs-edge-style vjs-track-setting"><legend id="captions-edge-style-video-player_component_600">Text Edge Style</legend><select id="vjs_select_696" aria-labelledby="captions-edge-style-video-player_component_600"><option id="vjs-track-option-697-None" value="none" aria-labelledby="captions-edge-style-video-player_component_600 vjs-track-option-697-None">None</option><option id="vjs-track-option-698-Raised" value="raised" aria-labelledby="captions-edge-style-video-player_component_600 vjs-track-option-698-Raised">Raised</option><option id="vjs-track-option-699-Depressed" value="depressed" aria-labelledby="captions-edge-style-video-player_component_600 vjs-track-option-699-Depressed">Depressed</option><option id="vjs-track-option-700-Uniform" value="uniform" aria-labelledby="captions-edge-style-video-player_component_600 vjs-track-option-700-Uniform">Uniform</option><option id="vjs-track-option-701-Dropshadow" value="dropshadow" aria-labelledby="captions-edge-style-video-player_component_600 vjs-track-option-701-Dropshadow">Drop shadow</option></select></fieldset><fieldset class="vjs-font-family vjs-track-setting"><legend id="captions-font-family-video-player_component_600">Font Family</legend><select id="vjs_select_711" aria-labelledby="captions-font-family-video-player_component_600"><option id="vjs-track-option-712-ProportionalSansSerif" value="proportionalSansSerif" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-712-ProportionalSansSerif">Proportional Sans-Serif</option><option id="vjs-track-option-713-MonospaceSansSerif" value="monospaceSansSerif" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-713-MonospaceSansSerif">Monospace Sans-Serif</option><option id="vjs-track-option-714-ProportionalSerif" value="proportionalSerif" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-714-ProportionalSerif">Proportional Serif</option><option id="vjs-track-option-715-MonospaceSerif" value="monospaceSerif" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-715-MonospaceSerif">Monospace Serif</option><option id="vjs-track-option-716-Casual" value="casual" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-716-Casual">Casual</option><option id="vjs-track-option-717-Script" value="script" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-717-Script">Script</option><option id="vjs-track-option-718-SmallCaps" value="small-caps" aria-labelledby="captions-font-family-video-player_component_600 vjs-track-option-718-SmallCaps">Small Caps</option></select></fieldset></div><div class="vjs-track-settings-controls"><button class="vjs-default-button" type="button" title="restore all settings to the default values" aria-disabled="false">Reset</button><button class="vjs-done-button" type="button" title="restore all settings to the default values" aria-disabled="false">Done</button></div></div><button class="vjs-close-button vjs-control vjs-button" type="button" title="Close Modal Dialog" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Close Modal Dialog</span></button><p class="vjs-control-text">End of dialog window.</p></div><div class="vjs-modal-dialog vjs-hidden autoplay-not-watching-alert" tabindex="-1" aria-describedby="video-player_component_889_description" aria-hidden="true" aria-label="Modal Window" role="dialog" aria-live="polite"><p class="vjs-modal-dialog-description vjs-control-text" id="video-player_component_889_description">This is a modal window. This modal can be closed by pressing the Escape key or activating the close button.</p><div class="vjs-modal-dialog-content" role="document">Você está aí? Clique no vídeo para continuar a aula<button class="vjs-big-play-button" type="button" title="Play Video" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Play Video</span></button></div><button class="vjs-close-button vjs-control vjs-button" type="button" title="Close Modal Dialog" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Close Modal Dialog</span></button></div><div class="vjs-modal-dialog vjs-hidden autoplay-alert" tabindex="-1" aria-describedby="video-player_component_921_description" aria-hidden="true" aria-label="Modal Window" role="dialog" aria-live="polite"><p class="vjs-modal-dialog-description vjs-control-text" id="video-player_component_921_description">This is a modal window. This modal can be closed by pressing the Escape key or activating the close button.</p><div class="vjs-modal-dialog-content" role="document">Próxima Atividade<button class="vjs-control vjs-button next-task-timer-text" type="button" aria-disabled="false" title="Em 8 segundos"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Em 8 segundos</span></button><button class="vjs-control vjs-button autoplay-nexttask-button" type="button" aria-disabled="false" title="Otimizando um projeto com boas práticas"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Otimizando um projeto com boas práticas</span></button><div class="vjs-control vjs-button autoplay-continue-button" tabindex="0" role="button" aria-disabled="false" title="Continuar"><span class="vjs-icon-placeholder" aria-hidden="true"><svg width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="58" y="31.052" width="8" height="35.419" rx="4" fill="#fff"></rect><path fill-rule="evenodd" clip-rule="evenodd" d="M52.978 46.92L31.445 31.493c-1.507-1.102-3.445 0-3.445 1.763V64.11c0 1.763 1.938 2.865 3.445 1.763l21.533-15.427c1.077-.882 1.077-2.645 0-3.526z" fill="#fff"></path><circle cy="48" cx="48" r="45" class="border-continue-button" stroke="#fff" stroke-width="6"></circle></svg></span><span class="vjs-control-text" aria-live="polite">Continuar</span></div><button class="vjs-control vjs-button autoplay-cancel-button" type="button" aria-disabled="false" title="Cancelar"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Cancelar</span></button></div><button class="vjs-close-button vjs-control vjs-button" type="button" title="Close Modal Dialog" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Close Modal Dialog</span></button></div></video-js>
+        </div>
+</section>
+                
+
+
+
+
+
+
+
+
+
+                
+                    <section id="transcription" class="video-transcription video-transcription--inactive transcription-toggle">
+                        
+                            <h2 class="video-transcription-title">Transcrição</h2>
+                        
+                        <div class="formattedText" data-external-links="">
+                                <p>Nós organizamos os modelos e agora falta organizar as rotas e o servidor do nosso projeto.</p>
+<p>Na parte de estrutura do projeto no arquivo <code>README.md</code>, podemos conferir quais são <em>routers</em> (roteadores) do nosso projeto. Os arquivos <code>router_produtos.py</code> e <code>router_usuarios.py</code>, localizados no caminho "app &gt; routers", conterão <strong>roteadores</strong> de usuários e produtos.</p>
+<p>Os roteadores funcionarão de modo semelhante ao <code>app = FastAPI()</code>, que é uma instância do aplicativo.</p>
+<p>O <em>router</em> será um roteador que salvará as rotas <strong>por módulos</strong> e depois passará essa informação para o <code>app</code>. Isso nos permite dividir as rotas dentro da aplicação por módulos, sem precisar colocá-las todas em um único arquivo.</p>
+<h2>Organizando <em>routers</em></h2>
+<p>Antes de começar, precisamos criar uma pasta para essa organização, assim como fizemos com os <em>models</em>. Na pasta "app", criaremos uma nova pasta chamada "routers".</p>
+<p>Dentro dessa pasta, criaremos um arquivo chamado <code>__init__.py</code> para indicar que é um módulo Python. Agora, podemos <strong>criar os roteadores</strong>.</p>
+<h3>Roteadores de usuários</h3>
+<p>Vamos iniciar pela rota de <code>/usuarios</code>, já que é a mais curta. Primeiro, vamos criar um arquivo chamado <code>routers_usuarios.py</code> dentro da pasta de "routers".</p>
+<p>Em seguida, vamos recortar da linha 85 até a linha 99 do arquivo <code>app.py</code>, ou seja, recortamos as funções de <code>criar_usuario()</code> e <code>listar_usuarios()</code> com o atalho "Ctrl + X" e colamos com "Ctrl + V" em <code>routers_usuarios.py</code>.</p>
+<blockquote>
+<p><code>routers_usuarios.py</code>:</p>
+</blockquote>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-comment"># Rota para cadastrar usuários</span>
+
+<span class="hljs-meta">@app.post(<span class="hljs-params"><span class="hljs-string">"/usuarios/"</span>, response_model=Usuario</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">criar_usuario</span>(<span class="hljs-params">nome: <span class="hljs-built_in">str</span></span>) -&gt; Usuario:
+    <span class="hljs-keyword">global</span> contador_usuario
+    novo_usuario = Usuario(<span class="hljs-built_in">id</span>=contador_usuario, nome=nome)
+    usuarios.append(novo_usuario)
+    contador_usuario += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> novo_usuario
+
+<span class="hljs-comment"># Rota para listar usuários</span>
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">"/usuarios/"</span>, response_model=<span class="hljs-type">List</span>[Usuario]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">listar_usuarios</span>() -&gt; <span class="hljs-type">List</span>[Usuario]:
+    <span class="hljs-keyword">return</span> usuarios
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Precisamos fazer algumas importações, começando pelo principal, que é o de <em>routers</em>. Esse importação está no início do <code>app.py</code>, na linha <code>from fastapi import APIRouter</code>. Vamos copiá-la e colá-la dentro do arquivo <code>routers_usuarios.py</code>.</p>
+<p>O <code>APIRouter</code> será o roteador de rotas para o módulo específico de usuários. Para criar isso, precisamos definir um nome de variável, que será <code>router</code>. Esse <code>router</code> será uma instância do <code>APIRouter()</code> - assim como fizemos com <code>app</code> como uma instância do <code>FastAPI()</code>.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> APIRouter
+
+router = APIRouter()
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>No lugar de <code>@app.post()</code> e <code>@app.get()</code> nas rotas, passaremos a usar <code>@router</code>. Infelizmente, a renomeação precisa ser manual. Então, é necessário apagar a palavra <code>app</code> e escrever <code>router</code>, tanto para <code>post()</code> quanto para <code>get()</code>.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-comment"># Rota para cadastrar usuários</span>
+
+<span class="hljs-meta">@router.post(<span class="hljs-params"><span class="hljs-string">"/usuarios/"</span>, response_model=Usuario</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">criar_usuario</span>(<span class="hljs-params">nome: <span class="hljs-built_in">str</span></span>) -&gt; Usuario:
+    <span class="hljs-keyword">global</span> contador_usuario
+    novo_usuario = Usuario(<span class="hljs-built_in">id</span>=contador_usuario, nome=nome)
+    usuarios.append(novo_usuario)
+    contador_usuario += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> novo_usuario
+
+<span class="hljs-comment"># Rota para listar usuários</span>
+
+<span class="hljs-meta">@router.get(<span class="hljs-params"><span class="hljs-string">"/usuarios/"</span>, response_model=<span class="hljs-type">List</span>[Usuario]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">listar_usuarios</span>() -&gt; <span class="hljs-type">List</span>[Usuario]:
+    <span class="hljs-keyword">return</span> usuarios
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Para projetos em inglês, é uma boa prática usar a palavra "<em>router</em>", pois é o termo padrão em inglês. Mas se você quiser padronizar o projeto em português, é possível usar o termo "roteador".</p>
+<p>Além disso, precisamos fazer algumas importações de modelos e variáveis. Voltaremos ao <code>app</code> para copiar as variáveis de <code>usuarios</code> e <code>contador_usuario</code>, recortando e colando após criar a instância de <code>router</code>.</p>
+<p>Precisamos também de importar a tipagem. Abaixa da importação de <code>APIRouter</code>, faremos <code>from typing import List</code>.</p>
+<p>Ainda falta importar o <code>Usuario</code>, que será o modelo. Precisamos importá-lo da pasta de modelos que criamos através de <code>from app.models.models_usuarios import Usuario</code>.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> APIRouter
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+<span class="hljs-keyword">from</span> app.models.models_usuarios <span class="hljs-keyword">import</span> Usuario
+
+router = APIRouter()
+
+
+usuarios: <span class="hljs-type">List</span>[Usuario]                 =[]
+
+contador_usuario: <span class="hljs-built_in">int</span>          =<span class="hljs-number">1</span>
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Com isso, organizamos os roteadores de usuários.</p>
+<h3>Roteadores de produtos</h3>
+<p>Agora, precisamos criar os <strong>roteadores de produtos</strong>. Vamos criar um novo arquivo dentro de "routers", chamado <code>routers_produtos.py</code>.</p>
+<p>Vamos repetir o processo feito com usuários. No arquivo <code>app.py</code>, copiaremos todas as rotas de <code>/produtos</code>. Nesse caso, serão todas as rotas desde <code>criar_produto()</code> até <code>recomendar_produtos()</code>, exceto a rota da função <code>home()</code> que é a principal. Vamos colá-las no <code>routers_produtos.py</code>.</p>
+<p>Agora, precisamos recortar as variáveis <code>produtos</code>, <code>contador_produto</code> e <code>historico_de_compras</code> e colar no arquivo de <code>routers_produtos.py</code> antes das funções.</p>
+<blockquote>
+<p><code>routers_produtos.py</code>:</p>
+</blockquote>
+<pre class="prettyprint"><code class="language-py hljs language-python">produtos: <span class="hljs-type">List</span>[Produto]                =[]
+contador_produto: <span class="hljs-built_in">int</span>          =<span class="hljs-number">1</span>
+<span class="hljs-comment"># Histórico de compras em memória</span>
+historico_de_compras: <span class="hljs-type">Dict</span>[<span class="hljs-built_in">int</span>, <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]         ={}
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Também faremos as importações necessárias. No <code>app.py</code>, copiaremos a importação de <code>APIRouter</code> e <code>HTTPException</code>, além da tipagem de <code>List</code> e <code>Dict</code>.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> APIRouter, HTTPException
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>,<span class="hljs-type">Dict</span>
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Além disso, precisamos importar os modelos. Para isso, digitamos <code>from app.models.models_produtos import Produto, CriarProduto, HistoricoCompras, Preferencias</code>. Todos esses modelos foram chamados nas funções.</p>
+<p>Por fim, ainda precisamos importar <code>usuarios</code>, que está no arquivo de <em>routers</em> de usuários. Por isso, fazemos um <code>from .routers_usuarios import usuarios</code>. Usamos o ponto para indicar que esse arquivo está na mesma pasta.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-keyword">from</span> app.models.models_produtos <span class="hljs-keyword">import</span> Produto,CriarProduto,HistoricoCompras,Preferencias
+<span class="hljs-keyword">from</span> .routers_usuarios <span class="hljs-keyword">import</span> usuarios
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Com o <em>router</em> de produtos pronto, precisamos fazer o mesmo processo que no <em>router</em> de usuários: criar uma instância do <code>APIRouter</code>. Antes de todas as variáveis, vamos criar um <code>router</code> igual a <code>APIRouter()</code> e substituímos manualmente todas as rotas.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-comment"># Rota para cadastrar produtos</span>
+
+<span class="hljs-meta">@router.post(<span class="hljs-params"><span class="hljs-string">"/produtos/"</span>, response_model=Produto</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">criar_produto</span>(<span class="hljs-params">produto: CriarProduto</span>) -&gt; Produto:
+    <span class="hljs-keyword">global</span> contador_produto
+    novo_produto = Produto(<span class="hljs-built_in">id</span>=contador_produto, **produto.model_dump())
+    produtos.append(novo_produto)
+    contador_produto += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> novo_produto
+
+
+<span class="hljs-comment"># Rota para listar todos os produtos</span>
+
+<span class="hljs-meta">@router.get(<span class="hljs-params"><span class="hljs-string">"/produtos/"</span>, response_model=<span class="hljs-type">List</span>[Produto]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">listar_produtos</span>() -&gt; <span class="hljs-type">List</span>[Produto]:
+    <span class="hljs-keyword">return</span> produtos
+
+<span class="hljs-comment"># Rota para simular a criação do histórico de compras de um usuário</span>
+
+<span class="hljs-meta">@router.post(<span class="hljs-params"><span class="hljs-string">"/historico_compras/{usuario_id}"</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">adicionar_historico_compras</span>(<span class="hljs-params">usuario_id: <span class="hljs-built_in">int</span>, compras: HistoricoCompras</span>) -&gt; <span class="hljs-type">Dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-built_in">str</span>]:
+    <span class="hljs-keyword">if</span> usuario_id <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> [usuario.<span class="hljs-built_in">id</span> <span class="hljs-keyword">for</span> usuario <span class="hljs-keyword">in</span> usuarios]:
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">404</span>, detail=<span class="hljs-string">"Usuário não encontrado"</span>)
+    historico_de_compras[usuario_id] = compras.produtos_ids
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">"mensagem"</span>: <span class="hljs-string">"Histórico de compras atualizado"</span>}
+
+<span class="hljs-comment"># Rota para recomendações de produtos</span>
+
+<span class="hljs-meta">@router.post(<span class="hljs-params"><span class="hljs-string">"/recomendacoes/{usuario_id}"</span>, response_model=<span class="hljs-type">List</span>[Produto]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">recomendar_produtos</span>(<span class="hljs-params">usuario_id: <span class="hljs-built_in">int</span>, preferencias: Preferencias</span>) -&gt; <span class="hljs-type">List</span>[Produto]:
+    <span class="hljs-keyword">if</span> usuario_id <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> historico_de_compras:
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">404</span>, detail=<span class="hljs-string">"Histórico de compras não encontrado"</span>)
+
+    produtos_recomendados = []
+
+    <span class="hljs-comment"># Buscar produtos com base no histórico de compras do usuário</span>
+
+    produtos_recomendados = [produto <span class="hljs-keyword">for</span> produto_id <span class="hljs-keyword">in</span> historico_de_compras[usuario_id] <span class="hljs-keyword">for</span> produto <span class="hljs-keyword">in</span> produtos <span class="hljs-keyword">if</span> produto.<span class="hljs-built_in">id</span> == produto_id]
+
+    <span class="hljs-comment"># Filtrar as recomendações com base nas preferências</span>
+    produtos_recomendados = [p <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> produtos_recomendados <span class="hljs-keyword">if</span> p.categoria <span class="hljs-keyword">in</span> preferencias.categorias] <span class="hljs-comment"># Preferencias de categorias</span>
+    produtos_recomendados = [p <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> produtos_recomendados <span class="hljs-keyword">if</span> <span class="hljs-built_in">any</span>(tag <span class="hljs-keyword">in</span> preferencias.tags <span class="hljs-keyword">for</span> tag <span class="hljs-keyword">in</span> p.tags)] <span class="hljs-comment"># Preferencias de tags</span>
+
+    <span class="hljs-keyword">return</span> produtos_recomendados
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Dessa forma, armazenamos todas as rotas de usuários e produtos em seus respectivos arquivos.</p>
+<h2>Criando arquivo principal</h2>
+<p>Agora, precisamos passar essa informação para o aplicativo. Como estruturado no <code>README</code>, precisamos criar um arquivo <code>main.py</code> que para iniciar o FastAPI. Dentro da pasta "app", vamos criar um arquivo chamado <code>main.py</code>. Como já colocamos o <code>__init__.py</code>, não precisamos criá-lo novamente.</p>
+<p>Nesse momento, vamos recortar todo o código restante de <code>app.py</code>. Vamos usar o atalho "Ctrl + A" para selecionar todas as informações do arquivo <code>app.py</code>, "Ctrl + X" para recortar e "Ctrl + V" para colar no <code>main.py</code>.</p>
+<p>Também podemos apagar as importações que não estão sendo utilizadas, como a importação do <code>APIRouter, HTTPException</code> e <code>BaseModel</code>, que só é usado nos modelos. Além disso, no <code>typing</code>, vamos apagar a importação de <code>List</code>, pois só usaremos a tipagem de <code>Dict</code>.</p>
+<blockquote>
+<p><code>main.py</code>:</p>
+</blockquote>
+<pre class="prettyprint"><code class="language-python hljs"><span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Dict</span>
+<span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> FastAPI
+
+
+
+
+
+MENSAGEM_HOME: <span class="hljs-built_in">str</span>    =<span class="hljs-string">"Bem-vindo à API de Recomendação de Produtos"</span>
+
+
+<span class="hljs-comment"># Criando o App</span>
+app = FastAPI()
+
+<span class="hljs-comment"># Iniciando o servidor</span>
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">"/"</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">home</span>() -&gt; <span class="hljs-type">Dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-built_in">str</span>]:
+    <span class="hljs-keyword">global</span> MENSAGEM_HOME
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">"mensagem"</span>: MENSAGEM_HOME}
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Após a instância <code>app = FastAPI()</code>, precisamos indicar que essa instância já tem algumas rotas. Para passar as rotas armazenadas no <em>router</em> para o <code>app</code>, devemos usar o comando <code>app.include_router()</code>, passando os roteadores. </p>
+<p>Para isso, no início do arquivo, precisamos importar <code>from app.routers import routers_produtos, routers_usuarios</code>. Assim, importamos os roteadores tanto de produtos quanto de usuários.</p>
+<p>Em <code>app.include_router()</code>, vamos passar <code>routers_usuarios.router</code>. Logo abaixo, vamos fazer outro <code>app.include_router()</code> para incluir o <code>routers_produtos.router</code>. Lembrando que <code>router</code> é o nome padrão do roteador, que estabelecemos nesses arquivos.</p>
+<pre class="prettyprint"><code class="language-py hljs language-python"><span class="hljs-keyword">from</span> app.routers <span class="hljs-keyword">import</span> routers_produtos,routers_usuarios
+
+<span class="hljs-comment"># código omitido...</span>
+
+app.include_router(routers_usuarios.router)
+app.include_router(routers_produtos.router)
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<p>Por fim, podemos apagar o arquivo <code>app.py</code> com o atalho "Delete", que estava no diretório principal, pois não precisamos mais dele.</p>
+<h2>Subindo o servidor</h2>
+<p>Agora, podemos subir o servidor para verificar se está tudo correto. Para isso, usamos o servidor <code>uvicorn</code>, especificamos o caminho <code>app.main:app</code> onde está criada a instância do FastAPI, chamada <code>app</code>, e finalizamos com a <em>flag</em> <code>--reload</code>.</p>
+<pre class="prettyprint"><code class="language-bash hljs">uvicorn app.main:app --reload
+</code><button type="button" class="clipit">Copiar código</button></pre>
+<blockquote>
+<p> INFO: Application startup complete.</p>
+</blockquote>
+<p>Quando pressionamos "Enter", tudo é carregado sem erros.</p>
+<h2>Próximos passos</h2>
+<p>Podemos melhorar a formatação dos arquivos, pois continuam desorganizados. Por exemplo, algumas importações estão sem espaço, além de ter espaços aleatórios e comentários desnecessários. Vamos abordar isso em seguida.</p>
+                        </div>
+                    </section>
+                    
+                        <button class="video-transcription-button transcription-toggle" aria-hidden="true">
+                            <span class="video-transcription-button-text">
+                                    continuar lendo</span>
+                        </button>
+                    
+                
+            </div>
+        </section>
+    
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+    
+    
+
+                
+                    
+
+
+
+
+
+
+
+	
+	
+		
+
+		<section class="task-actions">
+			<div class="container">
+				
+
+
+
+
+
+
+    
+        
+        <a href="https://cursos.alura.com.br/forum/curso-python-aplicando-boas-praticas-pep-8/exercicio-organizando-os-routers/174382/novo" class=" task-actions-button task-actions-button-forum bootcamp-secondary-button-theme" target="_blank">
+            
+                
+                
+                    Discutir no Fórum
+                
+            
+        </a>
+    
+
+
+
+				
+				
+				
+				
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174382/next" style="background-color: #2A7AE4" class="task-actions-button task-body-actions-button task-actions-button-next bootcamp-next-button bootcamp-primary-button-theme">
+						
+							
+							
+								Próxima Atividade
+							
+						
+					</a>
+				
+			</div>
+		</section>
+	
+
+
+                
+                
+                    
+
+
+
+
+<div class="modalContainer">
+    <div class="modal" tabindex="-1" role="dialog">
+        <div class="modal-content">
+            <section class="modal-content-header">
+                <h4 class="modal-content-header-title">Atalhos de teclado</h4>
+                <button type="button" class="modal-content-header-close" aria-label="Fechar modal"></button>
+            </section>
+            <section class="modal-body">
+                <div class="normal-shortcut-keys">
+                    <table class="dashboard-table bootcamp-text-color-gray shortcut-table">
+                        <tbody>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/k-key.svg" alt="Letra k do teclado"> </td>
+                            <td>Tocar/Pausar o vídeo</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/m-key.svg" alt="Letra m do teclado"></td>
+                            <td>Mutar/Desmutar o vídeo</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/f-key.svg" alt="Letra f do teclado"></td>
+                            <td>Ativar/Desativar a tela cheia (full screen)</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/left-key.svg" alt="Seta para a esquerda"></td>
+                            <td>Voltar 10 segundos a reprodução do vídeo</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/right-key.svg" alt="Seta para a direita"></td>
+                            <td>Avançar 10 segundos a reprodução do vídeo</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/up-key.svg" alt="Seta para cima"></td>
+                            <td>Aumentar o volume em 5%</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/down-key.svg" alt="Seta para baixo"></td>
+                            <td>Diminuir o volume em 5%</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/space-key.svg" alt="Tecla espaço"></td>
+                            <td>Toca/Pausa o vídeo quando nenhum botão estiver em foco (selecionado).</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/space-key.svg" alt="Tecla espaço"></td>
+                            <td>Ativar/Desativar a função do botão que estiver em foco.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="function-shortcut-keys">
+                    <table class="dashboard-table bootcamp-text-color-gray shortcut-table">
+                        <caption class="shortcuts-keys-title">Teclas de função</caption>
+                        <tbody>
+                            <tr>
+                                <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/play-key.svg" alt="Tecla multimídia Play"></td>
+                                <td>Tocar o vídeo</td>
+                            </tr>
+                            <tr>
+                                <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/pause-key.svg" alt="Tecla multimídia Pause"></td>
+                                <td>Pausar o vídeo</td>
+                            </tr>
+                            <tr>
+                                <td><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/stop-key.svg" alt="Tecla multimídia Stop"></td>
+                                <td>Parar o vídeo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+                
+            </main>
+            
+        </div>
+    </section>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<aside class="task-menu task-menu-iframe" style="position: fixed;">
+	<section class="task-menu-header">
+			<a class="task-menu__return-to-course" href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8" title="Ir para página do curso">
+		</a><div class="task-menu-header-info"><a class="task-menu__return-to-course" href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8" title="Ir para página do curso">
+			</a><a class="task-menu-header-info-title" href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8" title="Ir para página do curso">
+				
+					
+					
+					
+						<img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/python-aplicando-boas-praticas-pep-8.svg" alt="ícone Python: aplicando boas práticas com PEP 8" class="task-menu-header-info-title-icon " width="37.5px" height="37.5px">
+					
+				
+				<h2 class="task-menu-header-info-title-text">Python: aplicando boas práticas com PEP 8</h2>
+			</a>
+			
+				<div class="task-menu-header-info-progress">
+					
+					<span class="task-menu-header-info-progress-percentage ">26%</span>
+					
+						
+						
+							
+						
+					
+					<span class="task-menu-header-info-progress-bar" style="background-image: linear-gradient(to right, #9de482, #9de482 26%, transparent 26%);"></span>
+				</div>
+			
+		</div>
+	</section>
+	
+		<form class="task-menu-header-search" target="_blank" action="https://cursos.alura.com.br/search/course/python-aplicando-boas-praticas-pep-8" method="get">
+			<label class="task-menu-header-search-title" for="query">Buscar neste curso</label>
+			<input class="task-menu-header-search-input" name="query" id="query" type="text" required="">
+			<button class="task-menu-header-search-button">Pesquisar <img aria-hidden="true" class="task-menu-header-search-button-img" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/icon-new-page.svg"></button>
+		</form>
+	
+	
+	<section class="task-menu-section sr-only">
+		<div class="task-menu-section-title">
+			<span class="task-menu-section-title-number ">Aula<strong>02</strong>
+				<span>de 05</span>
+			</span>
+			<h3 class="task-menu-section-title-text">
+				Trabalhando Nomenclaturas, Tipagem e Arquivos
+			</h3>
+		</div>
+	</section>
+	<section class="task-menu-sections">
+		<h2 class="task-menu-sections-title">
+			Aula Atual
+		</h2>
+		<select class="task-menu-sections-select" onchange="location.href=&#39;/course/python-aplicando-boas-praticas-pep-8/section/&#39;+this.value+&#39;/tasks&#39;;">
+			
+				<option value="21684">01. Primeiros passos em Boas Práticas</option>
+			
+				<option value="21685" selected="">02. Trabalhando Nomenclaturas, Tipagem e Arquivos</option>
+			
+				<option value="21686">03. Melhorando a Formatação e Documentação</option>
+			
+				<option value="21687">04. Tratando Erros e List Comprehensions</option>
+			
+				<option value="21688">05. Adicionando Testes Automatizados</option>
+			
+		</select>
+	</section>
+	<nav class="task-menu-nav">
+		<h2 class="task-menu-nav-title">
+			
+				
+				
+					Atividades
+				
+			
+			<span>6 de 9</span>
+		</h2>
+		<ul class="task-menu-nav-list">
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/176003" class="task-menu-nav-item-link task-menu-nav-item-link-HQ_EXPLANATION">
+						
+						
+					<svg class="task-menu-nav-item-svg task-menu-nav-item-svg--done" aria-label="Atividade de Explicação concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#HQ_EXPLANATION"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">01</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Projeto da aula anterior">
+							Projeto da aula anterior
+						</span>
+						
+					</span></a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174379" class="task-menu-nav-item-link task-menu-nav-item-link-VIDEO">
+						
+						
+					<svg class="task-menu-nav-item-svg task-menu-nav-item-svg--done" aria-label="Atividade de Vídeo concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#VIDEO"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">02</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Convenções de Nomenclatura">
+							Convenções de Nomenclatura
+						</span>
+						
+						<span class="task-menu-nav-item-infos">
+							
+								<span class="task-menu-nav-item-videoDuration" title="Ir para o Vídeo">08min</span>
+							
+						</span>
+					</span>
+					
+					</a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/176004" class="task-menu-nav-item-link task-menu-nav-item-link-HQ_EXPLANATION">
+						
+						
+					<svg class="task-menu-nav-item-svg " aria-label="Atividade de Explicação não concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#COMPLEMENTARY_INFORMATION"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">03</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Para saber mais: nomenclatura em Python">
+							Para saber mais: nomenclatura em Python
+						</span>
+						
+					</span></a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174380" class="task-menu-nav-item-link task-menu-nav-item-link-VIDEO">
+						
+						
+					<svg class="task-menu-nav-item-svg task-menu-nav-item-svg--done" aria-label="Atividade de Vídeo concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#VIDEO"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">04</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Adicionando Tipagem">
+							Adicionando Tipagem
+						</span>
+						
+						<span class="task-menu-nav-item-infos">
+							
+								<span class="task-menu-nav-item-videoDuration" title="Ir para o Vídeo">08min</span>
+							
+						</span>
+					</span>
+					
+					</a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174381" class="task-menu-nav-item-link task-menu-nav-item-link-VIDEO">
+						
+						
+					<svg class="task-menu-nav-item-svg task-menu-nav-item-svg--done" aria-label="Atividade de Vídeo concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#VIDEO"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">05</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Organizando os Models">
+							Organizando os Models
+						</span>
+						
+						<span class="task-menu-nav-item-infos">
+							
+								<span class="task-menu-nav-item-videoDuration" title="Ir para o Vídeo">06min</span>
+							
+						</span>
+					</span>
+					
+					</a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item task-menu-nav-item--selected">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174382" class="task-menu-nav-item-link task-menu-nav-item-link-VIDEO">
+						
+						
+					<svg class="task-menu-nav-item-svg  task-menu-nav-item-svg--done" aria-label="Atividade de Vídeo não concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#VIDEO"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">06</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Organizando os Routers">
+							Organizando os Routers
+						</span>
+						
+						<span class="task-menu-nav-item-infos">
+							
+								<span class="task-menu-nav-item-videoDuration" title="Ir para o Vídeo">11min</span>
+							
+						</span>
+					</span>
+					
+					</a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/176010" class="task-menu-nav-item-link task-menu-nav-item-link-MULTIPLE_CHOICE">
+						
+						
+					<svg class="task-menu-nav-item-svg " aria-label="Atividade de Múltipla escolha não concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#MULTIPLE_CHOICE"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">07</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Otimizando um projeto com boas práticas">
+							Otimizando um projeto com boas práticas
+						</span>
+						
+					</span></a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/176018" class="task-menu-nav-item-link task-menu-nav-item-link-TEXT_CONTENT">
+						
+						
+					<svg class="task-menu-nav-item-svg " aria-label="Atividade de Sem Resposta do Aluno não concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#DO_AFTER_ME"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">08</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="Faça como eu fiz: nomenclatura, tipagem e organização">
+							Faça como eu fiz: nomenclatura, tipagem e organização
+						</span>
+						
+					</span></a>
+				</li>
+			
+				
+				<li class="task-menu-nav-item ">
+					<a href="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/176019" class="task-menu-nav-item-link task-menu-nav-item-link-HQ_EXPLANATION">
+						
+						
+					<svg class="task-menu-nav-item-svg " aria-label="Atividade de Explicação não concluída">
+						<use xlink:href="/assets/images/classPage/icon-menu-icons.svg#WHAT_WE_LEARNED"></use>
+					</svg>
+					<span class="task-menu-nav-item-number">09</span>
+					<span class="task-menu-nav-item-text">
+						<span class="task-menu-nav-item-title" title="O que aprendemos?">
+							O que aprendemos?
+						</span>
+						
+					</span></a>
+				</li>
+			
+			
+		</ul>
+
+		
+
+		
+			
+			
+				<section class="task-menu-others" style="padding-bottom: 3rem;">
+					
+						
+						<a href="https://cursos.alura.com.br/forum/curso-python-aplicando-boas-praticas-pep-8/todos" class="task-menu-others-link task-menu-others-link-forum" title="Ir para o fórum do curso" target="_blank">
+							
+								
+								
+									Fórum do curso
+								
+							
+						</a>
+					
+				</section>
+			
+		
+	</nav>
+
+</aside>
+
+
+
+    
+
+</section><div class="full-screen__panel" style="display: none;">
+				<img id="full-screen__image" class="full-screen__image" src="https://cursos.alura.com.br/course/python-aplicando-boas-praticas-pep-8/task/174382" alt="">
+				<div class="full-screen__actions">
+				<button class="button buttonAction partitura-download">Anterior</button><button class="button buttonAction partitura-download">Sair</button><button class="button buttonAction partitura-download">Próximo</button></div> 
+			</div>
+
+
+
+
+
+
+
+
+
+
+
+	
+	<!-- Hotjar Tracking Code for https://cursos.alura.com.br -->
+	<script>
+		(function(h,o,t,j,a,r){
+			h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+			h._hjSettings={hjid:1638253,hjsv:6};
+			a=o.getElementsByTagName('head')[0];
+			r=o.createElement('script');r.async=1;
+			r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+			a.appendChild(r);
+		})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+	</script>
+
+	
+
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/jquery-3.6.0.min.7c14a783.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/buttonToggle.41524be9.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/sectionMenu.2bb600e2.js.baixados" async=""></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/submitTaskVerifier.f6377a63.js.baixados"></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/purify.min.549c43ec.js.baixados"></script><iframe height="0" width="0" style="display: none; visibility: hidden;" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/saved_resource(1).html"></iframe>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/caret.2e5c0c9d.js.baixados" async=""></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/keydownWatchers.fdc4ec79.js.baixados" async=""></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/highlight.min.9b99da81.js.baixados" async=""></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/highlight.init.5870d8cf.js.baixados" async=""></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/preventsMultipleInteractions.19502e19.js.baixados" async=""></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/assessment.78d1fb98.js.baixados" async=""></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/news.4f082bd3.js.baixados" async=""></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/populateGrid.41971c83.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/makeHeaderPoints.ed06bad3.js.baixados" async=""></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/submitChatbotSearch.01a619f9.js.baixados" async=""></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/menuSettings.fb011b3b.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/aria.a82b16ad.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/ProjectSubmit.a8947d3b.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/LinkSubmit.f6aa2060.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/classPage.44611ee3.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/buttonDarkMode.fd8f514a.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/phrase.dfd04ee1.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/feedback.7962df4a.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/ExtraContentProgressRequest.7f84629c.js.baixados"></script>
+
+
+	<!-- video specific -->
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/video.min.ea7aa2f3.js.baixados"></script>
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/silvermine-videojs-quality-selector.min.a5df5b2a.js.baixados"></script>
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/dash.all.min.831efc7a.js.baixados"></script>
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/videojs-dash.min.a5cb38de.js.baixados"></script>
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/transcriptionToggle.afde441e.js.baixados"></script>
+
+
+	
+		<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/TheaterMode.e8c1420f.js.baixados"></script>
+		<script>new TheaterModeToggler().registerTheaterModeComponentOnVideoJS();</script>
+	
+	
+		<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/AutoPlay.57fcc40c.js.baixados"></script>
+	
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/lastMomentManager.b79a88c8.js.baixados"></script>
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/VideoPlayer.c106a78d.js.baixados"></script>
+	<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/scroll-top.acd0a474.js.baixados"></script>
+	<script>
+		new VideoPlayer().build();
+	</script>
+
+
+
+
+
+
+
+
+
+
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/partitura.ed5e8367.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/audioProgress.049144a0.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/audioPlayer.38483a63.js.baixados"></script>
+
+
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/VideoTranscription.35d43dac.js.baixados"></script>
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/MarkdownProcessing.4fa8352c.js.baixados"></script>
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/clipboard.min.af8ab365.js.baixados"></script>
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/Clipper.6bd8b36c.js.baixados"></script>
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/scroll-to-top.1d1e7575.js.baixados"></script>
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/shortcuts-action.eba8a7c6.js.baixados"></script>
+    <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/ModalAndAlertHandler.81e9a5c4.js.baixados"></script>
+    
+    
+    
+
+    
+
+    
+
+    
+
+
+    <script>
+        new VideoTranscription();
+        new MarkdownProcessing("https://cursos.alura.com.br").onLoad();
+        new Clipper("Copiar código", "Código copiado!", "Falha ao copiar o código!");
+        window.addEventListener('load', () => new BackToTopButton().init());
+        new ModalAndAlertHandler('python-aplicando-boas-praticas-pep-8').setupListeners();
+
+        const submitExamMessage = `Enviar avaliação`;
+    </script>
+
+
+
+
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/darkMode.d01066d5.js.baixados"></script>
+
+<script>new DarkModeToggler().refreshListener()</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/uploadImages.7c1a29db.css" rel="stylesheet">
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/UploadProgress.14749111.js.baixados"></script>
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/ImagesClient.b358c789.js.baixados"></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/marked.min.c69e14e8.js.baixados"></script>
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/enableForumButtons.1293253c.js.baixados"></script>
+
+<script>
+    var IMAGE_UPLOAD_MESSAGES = {
+        imageUploadMessageInit: `Anexe arquivos arrastando e soltando`,
+        imageUploadMessageDragEnter: `Solte a imagem para fazer o upload`,
+        imageUploadMessageDrop: `Enviando a imagem #images_names#`,
+        imageUploadMessageProgress: `Enviando a imagem #images_names#: #progress#%`,
+        imageUploadMessageUploaded: `Imagem enviada com sucesso!`,
+        imageUploadMessageSizeUnits: `MB`,
+        imageUploadMessageTag: `![Insira aqui a descrição dessa imagem para ajudar na acessibilidade](#url#) `
+    }
+</script>
+
+
+    
+        <link href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/hackeditor.min.fcf421a7.css" rel="stylesheet">
+        <link href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/hackeditor.custom.e0057fb6.css" rel="stylesheet">
+        <link href="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/github.754087c4.css" rel="stylesheet">
+
+        <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/hackeditor.min.fdc227ab.js.baixados"></script>
+        <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/hackeditor.custom.83e90947.js.baixados"></script>
+        <script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/highlight.min.9b99da81.js.baixados"></script>
+        <script>
+            const setupEditorsOnPage = (e) => {
+                const toolbarActionsHints = {
+                    toggleHeadingActionHint: `Título`,
+                    toggleBoldActionHint: `Negrito`,
+                    toggleItalicActionHint: `Itálico`,
+                    toggleOrderedListActionHint: `Lista ordenada`,
+                    toggleUnorderedListActionHint: `Lista não ordenada`,
+                    togglePreviewActionHint: `Pré-visualizar`,
+                    drawTableActionHint: `Inserir Tabela`,
+                    drawCodeActionHint: `Inserir bloco de código`,
+                    drawLinkActionHint: `Inserir Link`,
+                    drawImageActionHint: `Inserir Imagem`,
+                    drawUploadedImageActionHint: `Upload de imagem`,
+                    undoActionHint: `Desfazer`,
+                    redoActionHint: `Refazer`
+                }
+
+                const imageUploadErrors = {
+                    imageErrorLimit: `Você só pode inserir 5 imagens por vez!`,
+                    imageFileNotAllowed: `O arquivo filename não é permitido, apenas imagens!`,
+                    imageVeryLarge: `O arquivo filename é maior que o limite de 2 MB.`,
+                    imageMaliciousFile: `O arquivo filename contém conteúdo malicioso.`
+                }
+
+                window.editors = window.editors || [];
+
+                const editorsElements = window.editors.map(ed => ed.element.id);
+
+                const textAreaEditors = Array.from(document.querySelectorAll('.hackeditor > textarea'));
+                textAreaEditors
+                    .filter(e => e.closest('.taskForms') == null)
+                    .filter(e => editorsElements.length == 0 ? true : !editorsElements.includes(e.id))
+                    .forEach(editorTextArea => {
+                        const editor = setupHackEditor({
+                            editorOptions: {
+                                element: editorTextArea,
+                                initialValue: editorTextArea.value || editorTextArea.innerText,
+                                syncPreview: true,
+                                maxHeight: "300px",
+                                toolbarActionsHints,
+                                imageUploadMessages: IMAGE_UPLOAD_MESSAGES,
+                                imageUploadErrors,
+                                imageUploadClient: new ImagesClient(
+                                    'https://www.gnarususercontent.com.br/images',
+                                    'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE2MTY0NDM0MzQsImtleSI6IjdiMjcwMTliLWRlNDgtNGQyZi1iOTYyLTFkOWYyMzcyZjliNyJ9.ZBnDO5eAPNeO8zVrIZiYM0RiHiFkaQMkGR3jHKyltD0',
+                                    1,
+                                    311757
+                                ),
+                                allowImageUpload: editorTextArea.dataset.allowImageUpload
+                            },
+                            extensions: {
+                                DOMPurify,
+                                marked,
+                                hljs
+                            }
+                        });
+
+                        window.editors.push({
+                            instance: editor,
+                            element: editorTextArea,
+                        });
+
+                        enableForumButtons();
+                });
+            }
+
+            window.addEventListener('DOMContentLoaded', setupEditorsOnPage);
+            document.addEventListener('change', setupEditorsOnPage);
+            window.setupEditorsOnPage = setupEditorsOnPage;
+        </script>
+    
+    
+
+
+<script src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/IframeChecker.05103d26.js.baixados"></script>
+
+
+<script type="text/javascript" id="" charset="">(function(a,b,c,d){a[c]=a[c]||[];a[c].push({eventType:"init",value:d,dc:"us"});a=b.getElementsByTagName("script")[0];b=b.createElement("script");b.async=!0;b.src="https://tags.creativecdn.com/OiIKV8DdRsC6DWlZuu25.js";a.parentNode.insertBefore(b,a)})(window,document,"rtbhEvents","OiIKV8DdRsC6DWlZuu25");</script><iframe id="_hjSafeContext_85111680" title="_hjSafeContext" tabindex="-1" aria-hidden="true" src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/saved_resource(2).html" style="display: none !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important;"></iframe><img src="./Python_ aplicando boas práticas com PEP 8_ Aula 2 - Atividade 6 Organizando os Routers _ Alura - Cursos online de tecnologia_files/rtset" width="1" height="1" scrolling="no" frameborder="0" style="display:none"></body></html>
